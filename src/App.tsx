@@ -5,6 +5,21 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Patients from "./pages/Patients";
+import Appointments from "./pages/Appointments";
+import Prescriptions from "./pages/Prescriptions";
+import Dashboard from "./pages/Dashboard";
+import { 
+  Diagnostics, 
+  LabResults, 
+  Imaging, 
+  Guidelines, 
+  Reports, 
+  Metrics, 
+  Messages, 
+  Alerts, 
+  Settings 
+} from "./pages/SimplePages";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +31,19 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/patients" element={<Patients />} />
+          <Route path="/appointments" element={<Appointments />} />
+          <Route path="/prescriptions" element={<Prescriptions />} />
+          <Route path="/diagnostics" element={<Diagnostics />} />
+          <Route path="/lab-results" element={<LabResults />} />
+          <Route path="/imaging" element={<Imaging />} />
+          <Route path="/guidelines" element={<Guidelines />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/metrics" element={<Metrics />} />
+          <Route path="/messages" element={<Messages />} />
+          <Route path="/alerts" element={<Alerts />} />
+          <Route path="/settings" element={<Settings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
