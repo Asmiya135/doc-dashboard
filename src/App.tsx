@@ -9,17 +9,15 @@ import Patients from "./pages/Patients";
 import Appointments from "./pages/Appointments";
 import Prescriptions from "./pages/Prescriptions";
 import Dashboard from "./pages/Dashboard";
-import { 
-  Diagnostics, 
-  LabResults, 
-  Imaging, 
-  Guidelines, 
-  Reports, 
-  Metrics, 
-  Messages, 
-  Alerts, 
-  Settings 
-} from "./pages/SimplePages";
+import Diagnostics from "./pages/Diagnostics";
+import LabResults from "./pages/LabResults";
+import Imaging from "./pages/Imaging";
+import Guidelines from "./pages/Guidelines";
+import Reports from "./pages/Reports";
+import Metrics from "./pages/Metrics";
+import Messages from "./pages/Messages";
+import Alerts from "./pages/Alerts";
+import Settings from "./pages/Settings";
 
 const queryClient = new QueryClient();
 

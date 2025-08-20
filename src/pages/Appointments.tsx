@@ -2,7 +2,12 @@ import { DashboardLayout } from "@/components/medical/DashboardLayout"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, User, Plus } from "lucide-react"
+import { Calendar as CalendarIcon, Clock, User, Plus } from "lucide-react"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { format } from "date-fns"
+import { cn } from "@/lib/utils"
+import { useState } from "react"
 
 const appointments = [
   {
@@ -35,6 +40,9 @@ const appointments = [
 ]
 
 export default function Appointments() {
+  const [selectedDate, setSelectedDate] = useState<Date>()
+  const [showCalendar, setShowCalendar] = useState(false)
+
   return (
     <DashboardLayout>
       <div className="p-6 space-y-6">
@@ -43,10 +51,32 @@ export default function Appointments() {
             <h1 className="text-3xl font-bold text-foreground">Appointments & Schedule</h1>
             <p className="text-muted-foreground">Manage your daily schedule and patient appointments</p>
           </div>
-          <Button className="gap-2">
-            <Plus className="h-4 w-4" />
-            New Appointment
-          </Button>
+          <div className="flex gap-2">
+            <Popover open={showCalendar} onOpenChange={setShowCalendar}>
+              <PopoverTrigger asChild>
+                <Button variant="outline" className="gap-2">
+                  <CalendarIcon className="h-4 w-4" />
+                  {selectedDate ? format(selectedDate, "PPP") : "Select Date"}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(date) => {
+                    setSelectedDate(date)
+                    setShowCalendar(false)
+                  }}
+                  initialFocus
+                  className={cn("p-3 pointer-events-auto")}
+                />
+              </PopoverContent>
+            </Popover>
+            <Button className="gap-2">
+              <Plus className="h-4 w-4" />
+              New Appointment
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
