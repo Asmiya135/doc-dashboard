@@ -84,27 +84,27 @@ export function PatientCard({ patient, onViewDetails }: PatientCardProps) {
   return (
     <Card className="shadow-card hover:shadow-medical transition-all duration-200 border-l-4 border-l-primary/20 hover:border-l-primary">
       <CardHeader className="pb-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <Avatar className="h-12 w-12 ring-2 ring-primary/10">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
+            <Avatar className="h-10 w-10 sm:h-12 sm:w-12 ring-2 ring-primary/10 flex-shrink-0">
               <AvatarImage src={patient.avatar} alt={patient.name} />
-              <AvatarFallback className="bg-primary-soft text-primary-foreground">
+              <AvatarFallback className="bg-primary-soft text-primary-foreground text-xs sm:text-sm">
                 {patient.name.split(' ').map(n => n[0]).join('')}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-card-foreground truncate">
+              <h3 className="font-semibold text-card-foreground truncate text-sm sm:text-base">
                 {patient.name}
               </h3>
-              <p className="text-sm text-muted-foreground">
-                {patient.age} years old, {patient.gender}
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                {patient.age} years, {patient.gender}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground hidden sm:block">
                 ID: {patient.id}
               </p>
             </div>
           </div>
-          <Badge variant={getRiskColor(patient.riskLevel) as any} className="capitalize">
+          <Badge variant={getRiskColor(patient.riskLevel) as any} className="capitalize text-xs flex-shrink-0">
             {patient.riskLevel}
           </Badge>
         </div>
@@ -112,36 +112,36 @@ export function PatientCard({ patient, onViewDetails }: PatientCardProps) {
 
       <CardContent className="space-y-4">
         {/* Vital Signs */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex items-center space-x-2">
-            <Heart className={`h-4 w-4 ${getVitalStatus('heartRate', patient.vitals.heartRate) === 'warning' ? 'text-medical-warning' : 'text-medical-success'}`} />
-            <div className="flex-1">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            <Heart className={`h-3 w-3 sm:h-4 sm:w-4 ${getVitalStatus('heartRate', patient.vitals.heartRate) === 'warning' ? 'text-medical-warning' : 'text-medical-success'}`} />
+            <div className="flex-1 min-w-0">
               <p className="text-xs text-muted-foreground">Heart Rate</p>
-              <p className="text-sm font-medium">{patient.vitals.heartRate} bpm</p>
+              <p className="text-xs sm:text-sm font-medium truncate">{patient.vitals.heartRate} bpm</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Droplets className={`h-4 w-4 ${getVitalStatus('oxygenSat', patient.vitals.oxygenSaturation) === 'normal' ? 'text-medical-success' : 'text-medical-warning'}`} />
-            <div className="flex-1">
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            <Droplets className={`h-3 w-3 sm:h-4 sm:w-4 ${getVitalStatus('oxygenSat', patient.vitals.oxygenSaturation) === 'normal' ? 'text-medical-success' : 'text-medical-warning'}`} />
+            <div className="flex-1 min-w-0">
               <p className="text-xs text-muted-foreground">O2 Sat</p>
-              <p className="text-sm font-medium">{patient.vitals.oxygenSaturation}%</p>
+              <p className="text-xs sm:text-sm font-medium truncate">{patient.vitals.oxygenSaturation}%</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Thermometer className={`h-4 w-4 ${getVitalStatus('temperature', patient.vitals.temperature) === 'normal' ? 'text-medical-success' : 'text-medical-warning'}`} />
-            <div className="flex-1">
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            <Thermometer className={`h-3 w-3 sm:h-4 sm:w-4 ${getVitalStatus('temperature', patient.vitals.temperature) === 'normal' ? 'text-medical-success' : 'text-medical-warning'}`} />
+            <div className="flex-1 min-w-0">
               <p className="text-xs text-muted-foreground">Temperature</p>
-              <p className="text-sm font-medium">{patient.vitals.temperature}°F</p>
+              <p className="text-xs sm:text-sm font-medium truncate">{patient.vitals.temperature}°F</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <MedicationIcon className={`h-4 w-4 text-${getMedicationStatusColor(patient.medicationStatus)}`} />
-            <div className="flex-1">
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            <MedicationIcon className={`h-3 w-3 sm:h-4 sm:w-4 text-${getMedicationStatusColor(patient.medicationStatus)}`} />
+            <div className="flex-1 min-w-0">
               <p className="text-xs text-muted-foreground">Medication</p>
-              <p className="text-sm font-medium capitalize">{patient.medicationStatus}</p>
+              <p className="text-xs sm:text-sm font-medium capitalize truncate">{patient.medicationStatus}</p>
             </div>
           </div>
         </div>
