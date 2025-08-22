@@ -47,19 +47,19 @@ const Index = () => {
 
   return (
     <DashboardLayout>
-      <div className="p-3 sm:p-6 space-y-4 sm:space-y-6">
+      <div className="p-6 space-y-6">
         {/* Dashboard Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Medical Dashboard</h1>
+            <h1 className="text-3xl font-bold text-foreground">Medical Dashboard</h1>
             <p className="text-muted-foreground">Monitor patients and clinical decision support</p>
           </div>
           <div className="flex items-center space-x-2">
-            <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+            <Button variant="outline" size="sm">
               <Filter className="h-4 w-4 mr-2" />
               Filter
             </Button>
-            <Button variant="default" size="sm" className="flex-1 sm:flex-none">
+            <Button variant="default" size="sm">
               <Calendar className="h-4 w-4 mr-2" />
               Schedule
             </Button>
@@ -67,7 +67,7 @@ const Index = () => {
         </div>
 
         {/* Statistics Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card className="shadow-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -130,24 +130,24 @@ const Index = () => {
         </div>
 
         {/* Main Content Tabs */}
-        <Tabs defaultValue="patients" className="space-y-4 sm:space-y-6">
+        <Tabs defaultValue="patients" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3 lg:w-400">
-            <TabsTrigger value="patients" className="text-xs sm:text-sm">Patient Overview</TabsTrigger>
-            <TabsTrigger value="clinical" className="text-xs sm:text-sm">Clinical Support</TabsTrigger>
-            <TabsTrigger value="analytics" className="text-xs sm:text-sm">Analytics</TabsTrigger>
+            <TabsTrigger value="patients">Patient Overview</TabsTrigger>
+            <TabsTrigger value="clinical">Clinical Support</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
           </TabsList>
 
           {/* Patient Overview Tab */}
-          <TabsContent value="patients" className="space-y-4 sm:space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <h2 className="text-lg sm:text-xl font-semibold text-foreground">Active Patients</h2>
+          <TabsContent value="patients" className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-foreground">Active Patients</h2>
               <div className="flex items-center space-x-2">
-                <Badge variant="outline" className="text-xs">{mockPatients.length} total</Badge>
-                <Badge variant="destructive" className="text-xs">{criticalPatients} critical</Badge>
+                <Badge variant="outline">{mockPatients.length} total</Badge>
+                <Badge variant="destructive">{criticalPatients} critical</Badge>
               </div>
             </div>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {mockPatients.map((patient) => (
                 <PatientCard
                   key={patient.id}
@@ -174,7 +174,7 @@ const Index = () => {
           {/* Analytics Tab */}
           <TabsContent value="analytics" className="space-y-6">
             <h2 className="text-xl font-semibold text-foreground">Analytics & Reports</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="shadow-card">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
